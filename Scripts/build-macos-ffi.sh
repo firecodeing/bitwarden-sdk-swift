@@ -15,7 +15,9 @@
 #     the requested sdk-internal ref (defaults to 3bc96009, the sdk-internal commit that
 #     matches the 4.0.0-10296 SDK release this branch is based on).
 #   2. Downloads the upstream iOS xcframework.
-#   3. Assembles a combined xcframework containing the iOS and macOS slices.
+#   3. Assembles a combined xcframework containing the iOS and macOS slices. The headers are
+#     copied from the upstream slice: they are platform-independent and are generated from the
+#     same sdk-internal commit the macOS library is built from.
 #   4. Writes the xcframework zip and its SHA-256 checksum to <output-dir>.
 #
 # Publishing is a separate, manual step: upload the zip to a release on this fork using your
@@ -55,11 +57,14 @@ gh api -H "Accept: application/octet-stream" \
 unzip -q upstream.zip -d upstream
 
 echo "📦 Assembling the combined xcframework"
-rm -f upstream/BitwardenFFI.xcframework/Info.plist
+cp -R "upstream/BitwardenFFI.xcframework/ios-arm64/Headers" "${MACOS_DIR}/Headers"
 xcodebuild -create-xcframework \
-  -library "upstream/BitwardenFFI.xcframework/ios-arm64" \
-  -library "upstream/BitwardenFFI.xcframework/ios-arm64_x86_64-simulator" \
-  -library "${MACOS_DIR}" \
+  -library "upstream/BitwardenFFI.xcframework/ios-arm64/libbitwarden_uniffi.a" \
+  -headers "upstream/BitwardenFFI.xcframework/ios-arm64/Headers" \
+  -library "upstream/BitwardenFFI.xcframework/ios-arm64_x86_64-simulator/libbitwarden_uniffi.a" \
+  -headers "upstream/BitwardenFFI.xcframework/ios-arm64_x86_64-simulator/Headers" \
+  -library "${MACOS_DIR}/libbitwarden_uniffi.a" \
+  -headers "${MACOS_DIR}/Headers" \
   -output BitwardenFFI.xcframework
 
 echo "💾 Writing artifacts to ${OUTPUT_DIR}"
