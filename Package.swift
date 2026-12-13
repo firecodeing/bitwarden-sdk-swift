@@ -28,8 +28,8 @@ let package = Package(
             swiftSettings: [.unsafeFlags(["-suppress-warnings"])]),
         .binaryTarget(
             name: "BitwardenFFI",
-            url: "https://bwlivefronttest.blob.core.windows.net/sdk/7641717-BitwardenFFI.xcframework.zip",
-            checksum: "f802265346d49cb39c4284e2ffe68c4b4aa579b5792e5e137627eeec6d9872aa"),
+            url: "https://github.com/firecodeing/bitwarden-sdk-swift/releases/download/macos-ffi-4.0.0-3bc9600/BitwardenFFI.xcframework.zip",
+            checksum: "d6bcce3b2ea6e720dfd19278682d7e812bceab16c1eee38fbb405b0dfd25aa5e"),
         .testTarget(
             name: "BitwardenSdkTests",
             dependencies: ["BitwardenSdk"])
