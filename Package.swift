@@ -24,14 +24,15 @@ let package = Package(
         // Targets can depend on other targets in this package, and on products in packages this package depends on.
         .target(
             name: "BitwardenSdk",
-            dependencies: ["BitwardenFFI"],
+            dependencies: ["BitwardenFFI", "BitwardenSdkSupport"],
             swiftSettings: [.unsafeFlags(["-suppress-warnings"])]),
-        .binaryTarget(
-            name: "BitwardenFFI",
-            url: "https://bwlivefronttest.blob.core.windows.net/sdk/7641717-BitwardenFFI.xcframework.zip",
-            checksum: "f802265346d49cb39c4284e2ffe68c4b4aa579b5792e5e137627eeec6d9872aa"),
+        .target(name: "BitwardenSdkSupport"),
         .testTarget(
             name: "BitwardenSdkTests",
-            dependencies: ["BitwardenSdk"])
+            dependencies: ["BitwardenSdk"]),
+        .binaryTarget(
+  name: "BitwardenFFI",
+  url: "https://github.com/bitwarden/sdk-swift/releases/download/v4.0.0-10167-569e775/BitwardenFFI-4.0.0-569e775.xcframework.zip",
+  checksum: "1f4c8bb9d5b33e360550289026371c005bfc7dea7cc5f1c4c4c6ca4cd56aa6de")
     ]
 )
