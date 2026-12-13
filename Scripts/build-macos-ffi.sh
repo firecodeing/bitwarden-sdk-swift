@@ -43,11 +43,13 @@ rustup target add aarch64-apple-darwin x86_64-apple-darwin
 cargo build --release --package bitwarden-uniffi --target aarch64-apple-darwin
 cargo build --release --package bitwarden-uniffi --target x86_64-apple-darwin
 
+TARGET_DIR="${CARGO_TARGET_DIR:-target}"
+
 MACOS_DIR="${WORK_DIR}/macos-arm64_x86_64"
 mkdir -p "${MACOS_DIR}"
 lipo -create \
-  "target/aarch64-apple-darwin/release/libbitwarden_uniffi.a" \
-  "target/x86_64-apple-darwin/release/libbitwarden_uniffi.a" \
+  "${TARGET_DIR}/aarch64-apple-darwin/release/libbitwarden_uniffi.a" \
+  "${TARGET_DIR}/x86_64-apple-darwin/release/libbitwarden_uniffi.a" \
   -output "${MACOS_DIR}/libbitwarden_uniffi.a"
 
 echo "⬇️  Downloading the upstream iOS xcframework"
